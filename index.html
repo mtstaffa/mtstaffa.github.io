@@ -184,6 +184,17 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 12px; 
 .btn.ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
 
+/* Proof strip */
+.proof { border-top: 1px solid var(--line); padding: 14px 0; color: var(--muted); font-size: .95rem; }
+.proof ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; }
+.proof li + li::before { content: "·"; margin: 0 12px; color: var(--muted); }
+.proof a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); }
+.proof a:hover { color: var(--accent-text); }
+@media (max-width: 640px) {
+  .proof ul { flex-direction: column; }
+  .proof li + li::before { content: none; }
+}
+
 /* Sections */
 section { padding: 64px 0; scroll-margin-top: 12px; }
 section.tint { background: var(--tint); }
@@ -281,6 +292,16 @@ footer .note { font-size: .82rem; }
         <img src="/img/mike-staffa-improv-tokyo.jpg" width="600" height="750" alt="Mike Staffa, improv group founder, smiling at What the Dickens! in Ebisu, Tokyo | マイク・スタッファー 即興コメディ 恵比寿 | Pirates of Tokyo Bay" fetchpriority="high">
       </picture>
     </figure>
+  </div>
+</div>
+
+<div class="proof" aria-label="Highlights">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=TiqZCzEJwAc" data-cta="proof_tedx">Spoke at TEDxTUJ</a></li>
+      <li><a href="#festivals" data-cta="proof_festival">Taught at Vietnam Improv Festival 2025</a></li>
+      <li>Workshops for tech companies and embassies</li>
+    </ul>
   </div>
 </div>
 
