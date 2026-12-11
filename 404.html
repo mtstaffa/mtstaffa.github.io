@@ -8,20 +8,20 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
 // Google Analytics (G-W6D6YHZV4Q), counted on mikestaffa.com only.
-// Opening mikestaffa.com/?me=1 once marks that browser as the site owner's (internal traffic); ?me=0 clears it.
+// Opening mikestaffa.com/?me=1 once stops counting that browser (the site owner's own visits); ?me=0 counts it again.
 (function () {
   if (location.hostname !== "mikestaffa.com") return;
-  var internal = false;
+  var owner = false;
   try {
     if (/[?&]me=1(&|$)/.test(location.search)) localStorage.setItem("ms_internal", "1");
     if (/[?&]me=0(&|$)/.test(location.search)) localStorage.removeItem("ms_internal");
-    internal = localStorage.getItem("ms_internal") === "1";
+    owner = localStorage.getItem("ms_internal") === "1";
   } catch (e) {}
+  if (owner) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag("js", new Date());
-  if (internal) window.gtag("set", { traffic_type: "internal" });
-  window.gtag("config", "G-W6D6YHZV4Q", internal ? { traffic_type: "internal" } : {});
+  window.gtag("config", "G-W6D6YHZV4Q");
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=G-W6D6YHZV4Q";
