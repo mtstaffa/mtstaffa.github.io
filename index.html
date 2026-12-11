@@ -214,8 +214,9 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px
 .card .more { margin: 0; }
 .card .more li { margin-bottom: 10px; }
 
-.stats { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; }
-.stats strong { font-size: 1.15rem; margin-right: 4px; }
+.fest-stats { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.fest-stats strong { display: block; font-size: 2rem; line-height: 1.1; font-weight: 700; color: var(--ink); }
+.fest-stats span { display: block; margin-top: 6px; font-size: .88rem; line-height: 1.35; color: var(--muted); }
 .fest-quote { margin: 0 0 18px; background: var(--tint); border-left: 4px solid var(--orange); border-radius: var(--radius); padding: 14px 18px; }
 .fest-quote p { margin: 0 0 8px; }
 .fest-quote cite { font-style: normal; font-size: .88rem; color: var(--muted); }
@@ -371,24 +372,26 @@ footer .note { font-size: .82rem; }
       <h2 id="festivals-h">Bring the workshop to your improv festival</h2>
       <p><strong>Running an improv festival?</strong> Add a workshop for the people who organize the groups, not just the ones on stage.</p>
       <p>I first taught Wing It on Stage, Plan It on Page in person at the <a href="https://improv.vn/festival" data-cta="vif_festival">Vietnam Improv Festival</a> in Hanoi in April 2025: three hours for the people who organize improv groups, with participants from Vietnam, Taiwan and the Philippines.</p>
-      <ul class="stats">
-        <li><strong>4.8 / 5</strong> average rating on the participants' feedback forms</li>
-        <li><strong>5 of 6</strong> said it exceeded their expectations</li>
-        <li><strong>9 / 10</strong> average for how much they learned</li>
-      </ul>
       <blockquote class="fest-quote"><p>“3 hours flew by fast! This was admittedly the workshop I was looking forward to the most and found it very valuable! … if there was a full-day workshop I’d sign up in a heartbeat … All in all, one of my favorite workshops at VIF”</p><cite>Diana Liu, Formosa Improv Group (Taiwan), VIF 2025 participant</cite></blockquote>
       <p>For your festival I can teach the 3-hour version, or a full day with more time for discussion and group exercises. Every participant keeps the presentation file.</p>
       <div class="btns">
         <a class="btn" href="mailto:staffa@japancomedy.com?subject=Festival%20workshop%20inquiry" data-cta="festival_inquiry" data-lead>Invite me to your festival</a>
       </div>
     </div>
-    <figure class="photo">
-      <picture>
-        <source srcset="/img/mike-staffa-vietnam-improv-festival-2025.webp" type="image/webp">
-        <img src="/img/mike-staffa-vietnam-improv-festival-2025.jpg" width="670" height="515" loading="lazy" alt="Mike Staffa with improv group leaders at his Wing It on Stage, Plan It on Page workshop, Vietnam Improv Festival 2025, Hanoi | マイク・スタッファー インプロ ワークショップ ハノイ | Pirates of Tokyo Bay">
-      </picture>
-      <figcaption>Wing It on Stage, Plan It on Page, Vietnam Improv Festival 2025, Hanoi</figcaption>
-    </figure>
+    <div>
+      <figure class="photo">
+        <picture>
+          <source srcset="/img/mike-staffa-vietnam-improv-festival-2025.webp" type="image/webp">
+          <img src="/img/mike-staffa-vietnam-improv-festival-2025.jpg" width="670" height="515" loading="lazy" alt="Mike Staffa with improv group leaders at his Wing It on Stage, Plan It on Page workshop, Vietnam Improv Festival 2025, Hanoi | マイク・スタッファー インプロ ワークショップ ハノイ | Pirates of Tokyo Bay">
+        </picture>
+        <figcaption>Wing It on Stage, Plan It on Page, Vietnam Improv Festival 2025, Hanoi</figcaption>
+      </figure>
+      <ul class="fest-stats">
+        <li><strong>4.8 / 5</strong><span>average rating on the participants' feedback forms</span></li>
+        <li><strong>5 of 6</strong><span>said it exceeded their expectations</span></li>
+        <li><strong>9 / 10</strong><span>average for how much they learned</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
