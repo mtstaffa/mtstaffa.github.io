@@ -9,6 +9,33 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#343433">
 <meta name="msvalidate.01" content="FDE0520DA2C60E8DA04D52E277511D54">
+<script>
+// Google Analytics (G-W6D6YHZV4Q), counted on mikestaffa.com only.
+// Opening mikestaffa.com/?me=1 once marks that browser as the site owner's (internal traffic); ?me=0 clears it.
+(function () {
+  if (location.hostname !== "mikestaffa.com") return;
+  var internal = false;
+  try {
+    if (/[?&]me=1(&|$)/.test(location.search)) localStorage.setItem("ms_internal", "1");
+    if (/[?&]me=0(&|$)/.test(location.search)) localStorage.removeItem("ms_internal");
+    internal = localStorage.getItem("ms_internal") === "1";
+  } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  if (internal) window.gtag("set", { traffic_type: "internal" });
+  window.gtag("config", "G-W6D6YHZV4Q");
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-W6D6YHZV4Q";
+  document.head.appendChild(s);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[data-cta]") : null;
+    if (!a) return;
+    window.gtag("event", a.hasAttribute("data-lead") ? "generate_lead" : "cta_click", { cta: a.getAttribute("data-cta") });
+  });
+})();
+</script>
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Mike Staffa">
@@ -185,6 +212,7 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px
 
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .92rem; }
 footer p { margin: 4px 0; }
+footer .note { font-size: .82rem; }
 
 @media (max-width: 860px) {
   .hero .wrap, .two { grid-template-columns: 1fr; gap: 32px; }
@@ -222,10 +250,10 @@ footer p { margin: 4px 0; }
       <p class="eyebrow"><span lang="ja">マイク・スタッファー</span> · Tokyo, Japan</p>
       <h1>Mike Staffa</h1>
       <p class="tagline">I help improv groups stay together.</p>
-      <p class="lead">I've run improv groups in Japan since 2005: first the Pirates of the Dotombori in Osaka, then the <a href="https://www.piratesoftokyobay.com/">Pirates of Tokyo Bay</a>, now 31 performers from 12+ countries. I help other group leaders build the off-stage systems that keep a group together.</p>
+      <p class="lead">I've run improv groups in Japan since 2005: first the Pirates of the Dotombori in Osaka, then the <a href="https://www.piratesoftokyobay.com/" data-cta="potb_intro">Pirates of Tokyo Bay</a>, now 31 performers from 12+ countries. I help other group leaders build the off-stage systems that keep a group together.</p>
       <div class="btns">
-        <a class="btn" href="#workshop">Leadership workshop</a>
-        <a class="btn ghost" href="#series">Free marketing series</a>
+        <a class="btn" href="#workshop" data-cta="hero_workshop">Leadership workshop</a>
+        <a class="btn ghost" href="#series" data-cta="hero_series">Free marketing series</a>
       </div>
     </div>
     <figure class="photo">
@@ -254,7 +282,7 @@ footer p { margin: 4px 0; }
           <li>You keep my full presentation file afterwards</li>
         </ul>
         <p class="price">$125 <small>per group, in English</small></p>
-        <a class="btn" href="https://www.piratesoftokyobay.com/framework">Details and sign-up</a>
+        <a class="btn" href="https://www.piratesoftokyobay.com/framework" data-cta="workshop" data-lead>Details and sign-up</a>
       </article>
 
       <article class="card" id="kit" aria-labelledby="kit-h">
@@ -268,7 +296,7 @@ footer p { margin: 4px 0; }
           <li>Email support while you set it up</li>
         </ul>
         <p class="price">$200 <small>templates in English</small></p>
-        <a class="btn" href="https://www.piratesoftokyobay.com/group-management-kit">See what's inside</a>
+        <a class="btn" href="https://www.piratesoftokyobay.com/group-management-kit" data-cta="kit" data-lead>See what's inside</a>
       </article>
 
       <article class="card" id="series" aria-labelledby="series-h">
@@ -276,11 +304,11 @@ footer p { margin: 4px 0; }
         <h3 id="series-h">Marketing a small improv group</h3>
         <p>A monthly series on filling the seats, one tactic a month, with our real numbers. Our audience per show grew by about a third in 2026, and over 90% of our website visits came from free channels.</p>
         <ul class="more">
-          <li><a href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show">Part 1: How to promote an improv show without paid ads</a></li>
+          <li><a href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show" data-cta="series_part1">Part 1: How to promote an improv show without paid ads</a></li>
           <li>New parts on the first Thursday of each month</li>
         </ul>
         <p class="price"><small>One email a month, nothing else.</small></p>
-        <a class="btn ghost" href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show#potb-series-form">Get the next part by email</a>
+        <a class="btn ghost" href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show#potb-series-form" data-cta="series_signup" data-lead>Get the next part by email</a>
       </article>
     </div>
   </div>
@@ -291,10 +319,10 @@ footer p { margin: 4px 0; }
     <div>
       <h2 id="talks-h">Talks and team workshops</h2>
       <p>I spoke at TEDxTUJ about leading a comedy group that performs in English and Japanese, and I've run improv workshops for tech companies, embassies and government think tanks.</p>
-      <p>If your conference, school or company wants a talk, email me. For a hands-on team workshop with the Pirates cast, see <a href="https://www.piratesoftokyobay.com/business">Pirates of Tokyo Bay corporate training</a>.</p>
+      <p>If your conference, school or company wants a talk, email me. For a hands-on team workshop with the Pirates cast, see <a href="https://www.piratesoftokyobay.com/business" data-cta="potb_business">Pirates of Tokyo Bay corporate training</a>.</p>
       <div class="btns">
-        <a class="btn" href="mailto:staffa@japancomedy.com?subject=Talk%20inquiry">Ask about a talk</a>
-        <a class="btn ghost" href="https://www.youtube.com/watch?v=TiqZCzEJwAc">Watch the TEDxTUJ talk (15 min)</a>
+        <a class="btn" href="mailto:staffa@japancomedy.com?subject=Talk%20inquiry" data-cta="talk_inquiry" data-lead>Ask about a talk</a>
+        <a class="btn ghost" href="https://www.youtube.com/watch?v=TiqZCzEJwAc" data-cta="tedx_video">Watch the TEDxTUJ talk (15 min)</a>
       </div>
     </div>
     <div class="talk">
@@ -324,12 +352,12 @@ footer p { margin: 4px 0; }
     <h2 id="contact-h">Contact</h2>
     <p>Questions about the workshop, the kit or a talk? Email me and I'll get back to you.</p>
     <div class="btns">
-      <a class="btn" href="mailto:staffa@japancomedy.com">staffa@japancomedy.com</a>
+      <a class="btn" href="mailto:staffa@japancomedy.com" data-cta="email" data-lead>staffa@japancomedy.com</a>
     </div>
     <ul class="contact-links">
-      <li><a href="https://www.linkedin.com/in/mikestaffa/" rel="me">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/mike.staffa/" rel="me">Instagram</a></li>
-      <li><a href="https://www.piratesoftokyobay.com/">Pirates of Tokyo Bay</a></li>
+      <li><a href="https://www.linkedin.com/in/mikestaffa/" rel="me" data-cta="linkedin">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/mike.staffa/" rel="me" data-cta="instagram">Instagram</a></li>
+      <li><a href="https://www.piratesoftokyobay.com/" data-cta="potb_contact">Pirates of Tokyo Bay</a></li>
     </ul>
   </div>
 </section>
@@ -338,7 +366,8 @@ footer p { margin: 4px 0; }
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Mike Staffa · Founder and Director, <a href="https://www.piratesoftokyobay.com/">Pirates of Tokyo Bay</a></p>
+    <p>© 2026 Mike Staffa · Founder and Director, <a href="https://www.piratesoftokyobay.com/" data-cta="potb_footer">Pirates of Tokyo Bay</a></p>
+    <p class="note">This site counts visits with Google Analytics. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p>
   </div>
 </footer>
 </body>
