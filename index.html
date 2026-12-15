@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#343433">
 <meta name="msvalidate.01" content="FDE0520DA2C60E8DA04D52E277511D54">
 <script>
-// Google Analytics (G-W6D6YHZV4Q), counted on mikestaffa.com only.
+// Google Analytics (G-W6D6YHZV4Q) and Microsoft Clarity (ztf5cc3wu6), counted on mikestaffa.com only.
 // Opening mikestaffa.com/?me=1 once stops counting that browser (the site owner's own visits); ?me=0 counts it again.
 (function () {
   if (location.hostname !== "mikestaffa.com") return;
@@ -29,10 +29,20 @@
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=G-W6D6YHZV4Q";
   document.head.appendChild(s);
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  var c = document.createElement("script");
+  c.async = true;
+  c.src = "https://www.clarity.ms/tag/ztf5cc3wu6";
+  document.head.appendChild(c);
+  var lang = (navigator.language || "").toLowerCase();
+  window.clarity("set", "browser_lang", lang.indexOf("ja") === 0 ? "ja" : lang.indexOf("en") === 0 ? "en" : "other");
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[data-cta]") : null;
     if (!a) return;
-    window.gtag("event", a.hasAttribute("data-lead") ? "generate_lead" : "cta_click", { cta: a.getAttribute("data-cta") });
+    var lead = a.hasAttribute("data-lead"), name = a.getAttribute("data-cta");
+    window.gtag("event", lead ? "generate_lead" : "cta_click", { cta: name });
+    window.clarity("set", "cta", name);
+    window.clarity("event", lead ? "lead_click" : "cta_click");
   });
 })();
 </script>
@@ -72,7 +82,7 @@
       "name": "Mike Staffa | Improv Group Leadership Workshops and Speaking",
       "isPartOf": { "@id": "https://mikestaffa.com/#website" },
       "mainEntity": { "@id": "https://mikestaffa.com/#person" },
-      "dateModified": "2026-12-15T11:29:00+09:00"
+      "dateModified": "2026-12-15T20:10:00+09:00"
     },
     {
       "@type": "Person",
@@ -481,7 +491,7 @@ footer .note { font-size: .82rem; }
 <footer>
   <div class="wrap">
     <p>© 2026 Mike Staffa · Founder and Director, <a href="https://www.piratesoftokyobay.com/" data-cta="potb_footer">Pirates of Tokyo Bay</a></p>
-    <p class="note">This site counts visits with Google Analytics. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p>
+    <p class="note">This site counts visits with Google Analytics and Microsoft Clarity. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a> · <a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft privacy statement</a></p>
   </div>
 </footer>
 </body>
