@@ -23,6 +23,11 @@
   if (owner) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
+  // No Google Analytics cookies in the EEA, the UK and Switzerland. Must run before "config".
+  window.gtag("consent", "default", {
+    analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]
+  });
   window.gtag("js", new Date());
   window.gtag("config", "G-W6D6YHZV4Q");
   var s = document.createElement("script");
@@ -82,7 +87,7 @@
       "name": "Mike Staffa | Improv Group Leadership Workshops and Speaking",
       "isPartOf": { "@id": "https://mikestaffa.com/#website" },
       "mainEntity": { "@id": "https://mikestaffa.com/#person" },
-      "dateModified": "2026-12-19T17:47:00+09:00"
+      "dateModified": "2026-12-26T13:44:00+09:00"
     },
     {
       "@type": "Person",
@@ -359,7 +364,7 @@ footer .note { font-size: .82rem; }
       <article class="card" id="workshop" aria-labelledby="workshop-h">
         <span class="label">Online workshop</span>
         <h3 id="workshop-h">Wing It on Stage, Plan It on Page</h3>
-        <p>A leadership workshop for the people who run the group, not for improv beginners. I've taught it dozens of times (online and at festivals), and festival participants rated it 4.8 out of 5.</p>
+        <p>A leadership workshop for the people who run the group, not for improv beginners. I've taught it dozens of times (online and at festivals), and festival participants rated it 4.8 out of 5 (6 feedback forms).</p>
         <ul>
           <li>Spreading the workload and getting members to take part</li>
           <li>Making decisions that are open, clear, fair and recorded</li>
@@ -368,7 +373,7 @@ footer .note { font-size: .82rem; }
           <li>You keep my full presentation file afterwards</li>
         </ul>
         <p class="price">$125 <small>total, for you alone or up to 3 people from your group, in English</small></p>
-        <a class="btn" href="https://www.piratesoftokyobay.com/framework" data-cta="workshop" data-lead>Book the workshop</a>
+        <a class="btn" href="https://www.piratesoftokyobay.com/framework#block-yui_3_17_2_1_1750058996568_367838" data-cta="workshop" data-lead>Book the workshop</a>
       </article>
 
       <article class="card" id="kit" aria-labelledby="kit-h">
@@ -403,8 +408,6 @@ footer .note { font-size: .82rem; }
       <div class="quote-grid">
         <blockquote><p>“After struggling to come up with a transparent system for 5 years, this kit made managing much easier. It keeps our whole company accountable &amp; allows us to focus on more fun aspects of improv.”</p><cite>Kristina Martinez, Atlas Improv (USA)</cite></blockquote>
         <blockquote><p>“It’s been a great help in organising my team! It’s helped with transparency, clarity &amp; saved lots of time &amp; effort. I highly recommend it to anyone looking to up their organisational game.”</p><cite>Kim Tan, The Improv Company (Singapore)</cite></blockquote>
-        <blockquote><p>“It’s easier to organize things and keep on top of each member’s responsibilities. Members are no longer able to use the “but I wasn’t there. I didn’t know” excuse. Everyone has access and up to date.”</p><cite>Bill Reilly, Pirates of the Dotombori (Osaka)</cite></blockquote>
-        <blockquote><p>“It’s an amazing system that makes things super smooth and easy, and empowers our group members here in Tokyo!”</p><cite>Christiane Brew, Pirates of Tokyo Bay (Tokyo)</cite></blockquote>
       </div>
     </div>
   </div>
@@ -492,7 +495,7 @@ footer .note { font-size: .82rem; }
 <footer>
   <div class="wrap">
     <p>© 2026 Mike Staffa · Founder and Director, <a href="https://www.piratesoftokyobay.com/" data-cta="potb_footer">Pirates of Tokyo Bay</a></p>
-    <p class="note">This site counts visits with Google Analytics and Microsoft Clarity. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a> · <a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft privacy statement</a></p>
+    <p class="note">This site counts visits with Google Analytics and Microsoft Clarity, which use cookies. <a href="/privacy">Privacy</a> · <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a> · <a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft privacy statement</a></p>
   </div>
 </footer>
 </body>
