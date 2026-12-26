@@ -87,7 +87,7 @@
       "name": "Mike Staffa | Improv Group Leadership Workshops and Speaking",
       "isPartOf": { "@id": "https://mikestaffa.com/#website" },
       "mainEntity": { "@id": "https://mikestaffa.com/#person" },
-      "dateModified": "2026-12-26T13:44:00+09:00"
+      "dateModified": "2026-12-26T21:43:00+09:00"
     },
     {
       "@type": "Person",
@@ -240,7 +240,7 @@ section { padding: 64px 0; scroll-margin-top: calc(var(--header-h) + 12px); }
 section.tint { background: var(--tint); }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px; }
 .intro { max-width: 40em; margin: 0 0 32px; color: var(--muted); font-size: 1.1rem; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 12px); }
 .card h3 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 8px; }
 .card .label { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 8px; }
@@ -253,17 +253,20 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px
 .card .btn { align-self: flex-start; }
 .card .more { margin: 0; }
 .card .more li { margin-bottom: 10px; }
+.kit-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 600px); gap: 32px; } /* text left, schedule picture right */
+.kit-text { display: flex; flex-direction: column; }
+.kit-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 
 .fest-stats { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .fest-stats strong { display: block; font-size: 2rem; line-height: 1.1; font-weight: 700; color: var(--ink); }
 .fest-stats span { display: block; margin-top: 6px; font-size: .88rem; line-height: 1.35; color: var(--muted); }
-.fest-quote { margin: 0 0 18px; background: var(--tint); border-left: 4px solid var(--orange); border-radius: var(--radius); padding: 14px 18px; }
+.fest-quote { margin: 28px 0; }
 .fest-quote p { margin: 0 0 8px; }
 .fest-quote cite { font-style: normal; font-size: .88rem; color: var(--muted); }
 .quotes { margin-top: 36px; }
 .quotes h3 { font-size: 1.1rem; margin: 0 0 14px; }
-.quote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.quote-grid blockquote { margin: 0; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: var(--radius); padding: 16px 18px; }
+.quote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; }
+.quote-grid blockquote { margin: 0; }
 .quote-grid p { margin: 0 0 8px; }
 .quote-grid cite { font-style: normal; font-size: .88rem; color: var(--muted); }
 @media (max-width: 860px) { .quote-grid { grid-template-columns: 1fr; } }
@@ -274,7 +277,7 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px
 .talk li { margin-bottom: 8px; }
 
 #about p, #contact p { max-width: 46em; }
-.ja { max-width: 46em; margin-top: 24px; padding: 20px 22px; border-left: 4px solid var(--orange); background: var(--tint); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1rem; line-height: 1.9; }
+.ja { max-width: 46em; margin-top: 24px; font-size: 1rem; line-height: 1.9; }
 .ja p { margin: 0; }
 
 .contact-links { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
@@ -290,9 +293,15 @@ footer .note { font-size: .82rem; }
   nav ul { flex-wrap: nowrap; white-space: nowrap; padding-right: 32px; }
   .hero .wrap, .two { grid-template-columns: 1fr; gap: 32px; }
   .photo { max-width: 360px; }
-  .cards { grid-template-columns: 1fr; }
+  .cards, .kit-card { grid-template-columns: 1fr; }
   .hero { padding: 36px 0 48px; }
   section { padding: 48px 0; }
+}
+@media (max-width: 600px) { /* phone: the picture runs edge to edge under the text, cropped to its left part so names stay readable */
+  .kit-card { padding: 0; gap: 0; overflow: hidden; }
+  .kit-text { padding: 26px 24px 24px; }
+  .kit-shot { height: 278px; overflow: hidden; border-top: 1px solid var(--line); }
+  .kit-shot img { width: 595px; max-width: none; border: 0; border-radius: 0; }
 }
 @media (max-width: 640px) {
   .hero .photo { max-width: none; }
@@ -364,42 +373,45 @@ footer .note { font-size: .82rem; }
       <article class="card" id="workshop" aria-labelledby="workshop-h">
         <span class="label">Online workshop</span>
         <h3 id="workshop-h">Wing It on Stage, Plan It on Page</h3>
-        <p>A leadership workshop for the people who run the group, not for improv beginners. I've taught it dozens of times (online and at festivals), and festival participants rated it 4.8 out of 5 (6 feedback forms).</p>
+        <p>A leadership workshop for the people who run the group, not for improv beginners. Festival participants rated it 4.8 out of 5 (6 feedback forms). You keep the full presentation file.</p>
         <ul>
           <li>Spreading the workload and getting members to take part</li>
           <li>Making decisions that are open, clear, fair and recorded</li>
-          <li>Scheduling, show logistics and the everyday tools: Google Sheets, Google Docs and Slack</li>
-          <li>2.5 hours one to one, or up to 3 hours with your leadership team, on Google Meet or Zoom at a time that suits you</li>
-          <li>You keep my full presentation file afterwards</li>
+          <li>2.5 hours one to one, or up to 3 hours with your leadership team, on Google Meet or Zoom</li>
         </ul>
         <p class="price">$125 <small>total, for you alone or up to 3 people from your group, in English</small></p>
         <a class="btn" href="https://www.piratesoftokyobay.com/framework#block-yui_3_17_2_1_1750058996568_367838" data-cta="workshop" data-lead>Book the workshop</a>
       </article>
 
-      <article class="card" id="kit" aria-labelledby="kit-h">
-        <span class="label">Templates</span>
-        <h3 id="kit-h">Improv Group Management Kit</h3>
-        <p>The spreadsheets and templates the Pirates of Tokyo Bay run on, ready to copy.</p>
-        <ul>
-          <li>A Google Sheets command center: attendance and scheduling, show history, group and member expenses, roles and logins, goals</li>
-          <li>Audition scoring, invoice tracking, audience and follower numbers</li>
-          <li>Google Docs templates: the rehearsal note, a media briefing, pass and fail emails for auditions</li>
-          <li>Email support while you set it up</li>
-        </ul>
-        <p class="price">$200 <small>templates in English</small></p>
-        <a class="btn" href="https://www.piratesoftokyobay.com/group-management-kit" data-cta="kit" data-lead>See what's inside</a>
-      </article>
-
       <article class="card" id="series" aria-labelledby="series-h">
         <span class="label">Free</span>
         <h3 id="series-h">Marketing a small improv group</h3>
-        <p>A monthly series on filling the seats, one tactic a month, with our real numbers. Our audience per show grew by about a third in 2026, and over 90% of our website visits came from free channels.</p>
+        <p>A monthly series on filling the seats, one tactic a month, with our real numbers.</p>
         <ul class="more">
           <li><a href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show" data-cta="series_part1">Part 1: How to promote an improv show without paid ads</a></li>
           <li>New parts on the first Thursday of each month</li>
+          <li>Our audience per show grew by about a third in 2026</li>
         </ul>
-        <p class="price"><small>One email a month, nothing else.</small></p>
+        <p class="price">Free: <small>one email a month, nothing else</small></p>
         <a class="btn ghost" href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show#potb-series-form" data-cta="series_signup" data-lead>Get the next part by email</a>
+      </article>
+
+      <article class="card kit-card" id="kit" aria-labelledby="kit-h">
+        <div class="kit-text">
+          <span class="label">Templates</span>
+          <h3 id="kit-h">Improv Group Management Kit</h3>
+          <p>The same system the Pirates of Tokyo Bay run on, in Google Sheets and Docs. Email support is included.</p>
+          <ul>
+            <li>See who's coming, with a running score that makes casting easier to explain</li>
+            <li>Keep a record of every show and audition</li>
+            <li>Know who does what and who owns each goal</li>
+          </ul>
+          <p class="price">$200 <small>once, for your whole group. Templates in English.</small></p>
+          <a class="btn" href="https://www.piratesoftokyobay.com/group-management-kit" data-cta="kit" data-lead>See what's inside</a>
+        </div>
+        <div class="kit-shot">
+          <img src="/img/improv-group-schedule-sheet.jpg" width="1280" height="1063" loading="lazy" alt="Group schedule with Y, N and H marks for each date and a running score, with sample names">
+        </div>
       </article>
     </div>
 
