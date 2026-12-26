@@ -87,7 +87,7 @@
       "name": "Mike Staffa | Improv Group Leadership Workshops and Speaking",
       "isPartOf": { "@id": "https://mikestaffa.com/#website" },
       "mainEntity": { "@id": "https://mikestaffa.com/#person" },
-      "dateModified": "2026-12-26T21:43:00+09:00"
+      "dateModified": "2026-12-26T21:54:00+09:00"
     },
     {
       "@type": "Person",
@@ -253,6 +253,17 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px
 .card .btn { align-self: flex-start; }
 .card .more { margin: 0; }
 .card .more li { margin-bottom: 10px; }
+/* Series sign-up: opens in the card when the button is clicked */
+.sf[hidden], #sf-open[hidden] { display: none; }
+.sf label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+.sf-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sf-row input { flex: 1 1 200px; min-width: 0; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #8a8883; border-radius: 8px; padding: 11px 14px; }
+.sf-row .btn { font: inherit; font-weight: 600; cursor: pointer; }
+.sf-row .btn:disabled { opacity: .6; cursor: default; }
+.sf-trap { position: absolute; left: -9999px; }
+.card .sf-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+.card .sf-msg { margin: 10px 0 0; font-weight: 600; }
+.card .sf-msg:empty { display: none; }
 .kit-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 600px); gap: 32px; } /* text left, schedule picture right */
 .kit-text { display: flex; flex-direction: column; }
 .kit-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
@@ -393,7 +404,17 @@ footer .note { font-size: .82rem; }
           <li>Our audience per show grew by about a third in 2026</li>
         </ul>
         <p class="price">Free: <small>one email a month, nothing else</small></p>
-        <a class="btn ghost" href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show#potb-series-form" data-cta="series_signup" data-lead>Get the next part by email</a>
+        <a class="btn ghost" id="sf-open" href="https://www.piratesoftokyobay.com/blog/how-to-promote-an-improv-show#potb-series-form" data-cta="series_open">Get the next part by email</a>
+        <form class="sf" id="sf" novalidate hidden data-clarity-mask="true">
+          <label for="sf-email">Your email</label>
+          <div class="sf-row">
+            <input type="email" id="sf-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="btn" type="submit">Email me the next part</button>
+          </div>
+          <div class="sf-trap" aria-hidden="true"><label for="sf-website">Leave this empty</label><input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="sf-note">The emails come from info@japancomedy.com (Pirates of Tokyo Bay). Reply STOP to any of them to stop. <a href="/privacy">Privacy</a></p>
+        </form>
+        <p class="sf-msg" id="sf-msg" role="status" aria-live="polite"></p>
       </article>
 
       <article class="card kit-card" id="kit" aria-labelledby="kit-h">
@@ -510,5 +531,56 @@ footer .note { font-size: .82rem; }
     <p class="note">This site counts visits with Google Analytics and Microsoft Clarity, which use cookies. <a href="/privacy">Privacy</a> · <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a> · <a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft privacy statement</a></p>
   </div>
 </footer>
+<script>
+// Series sign-up in the page. Same list as the form on piratesoftokyobay.com; without JavaScript the button still goes there.
+(function () {
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwKNBI2hXPTcWPJabxJQpfKNRCZqx-wGU1mFzkoHPTwxsc2sJ2wlqgqRcjHeQHTdenU/exec";
+  var open = document.getElementById("sf-open"), form = document.getElementById("sf"), msg = document.getElementById("sf-msg");
+  var input = document.getElementById("sf-email"), trap = document.getElementById("sf-website"), btn = form.querySelector("button");
+  if (!window.fetch || !window.URLSearchParams) return;
+  open.setAttribute("role", "button");
+  open.setAttribute("aria-controls", "sf");
+  open.setAttribute("aria-expanded", "false");
+  open.addEventListener("click", function (e) {
+    e.preventDefault();
+    open.hidden = true;
+    form.hidden = false;
+    input.focus();
+  });
+  open.addEventListener("keydown", function (e) {
+    if (e.key === " ") { e.preventDefault(); open.click(); }
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = input.value.trim(), at = email.indexOf("@");
+    if (at < 1 || email.lastIndexOf(".") < at + 2 || email.indexOf(" ") >= 0) {
+      msg.textContent = "That email address doesn't look right. Please check it.";
+      input.focus();
+      return;
+    }
+    var body = new URLSearchParams();
+    body.append("email", email);
+    body.append("page", location.hostname + location.pathname);
+    body.append("website", trap.value);
+    btn.disabled = true;
+    msg.textContent = "Sending...";
+    fetch(ENDPOINT, { method: "POST", body: body }).then(function (r) { return r.json(); }).then(function (j) {
+      btn.disabled = false;
+      if (!j.ok) {
+        msg.textContent = j.error === "email" ? "That email address doesn't look right. Please check it." : "Something went wrong. Please try again in a minute.";
+        return;
+      }
+      form.hidden = true;
+      form.reset();
+      msg.textContent = j.already ? "You're already on the list. See you next month." : "Thanks. You'll get an email when the next part is out.";
+      if (!j.already && window.gtag) window.gtag("event", "generate_lead", { cta: "series_signup" });
+      if (!j.already && window.clarity) { window.clarity("set", "cta", "series_signup"); window.clarity("event", "lead_click"); }
+    }).catch(function () {
+      btn.disabled = false;
+      msg.textContent = "Something went wrong. Please try again in a minute.";
+    });
+  });
+})();
+</script>
 </body>
 </html>
