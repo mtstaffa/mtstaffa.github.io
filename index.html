@@ -87,7 +87,7 @@
       "name": "Mike Staffa | Improv Group Leadership Workshops and Speaking",
       "isPartOf": { "@id": "https://mikestaffa.com/#website" },
       "mainEntity": { "@id": "https://mikestaffa.com/#person" },
-      "dateModified": "2026-12-26T21:54:00+09:00"
+      "dateModified": "2026-12-26T22:00:00+09:00"
     },
     {
       "@type": "Person",
@@ -254,16 +254,24 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); line-height: 1.2; margin: 0 0 12px
 .card .more { margin: 0; }
 .card .more li { margin-bottom: 10px; }
 /* Series sign-up: opens in the card when the button is clicked */
-.sf[hidden], #sf-open[hidden] { display: none; }
+.sf[hidden], #sf-open[hidden], .sf-done[hidden] { display: none; }
+.sf, .sf-msg { scroll-margin: calc(var(--header-h) + 12px) 0 24px; }
 .sf label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
 .sf-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .sf-row input { flex: 1 1 200px; min-width: 0; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #8a8883; border-radius: 8px; padding: 11px 14px; }
 .sf-row .btn { font: inherit; font-weight: 600; cursor: pointer; }
-.sf-row .btn:disabled { opacity: .6; cursor: default; }
+.sf-row .btn:disabled { background: var(--tint); border-color: #8a8883; color: var(--ink); cursor: progress; }
+.sf-row .btn:disabled::before { content: ""; display: inline-block; width: .85em; height: .85em; margin-right: .5em; vertical-align: -.08em; border: 2px solid #c9c5bd; border-top-color: var(--ink); border-radius: 50%; animation: sf-spin .8s linear infinite; }
+@keyframes sf-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sf-row .btn:disabled::before { animation: none; } }
 .sf-trap { position: absolute; left: -9999px; }
 .card .sf-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
-.card .sf-msg { margin: 10px 0 0; font-weight: 600; }
+.card .sf-msg { margin: 8px 0 0; font-weight: 600; font-size: .95rem; color: #a3261b; }
 .card .sf-msg:empty { display: none; }
+.sf-done { scroll-margin: calc(var(--header-h) + 12px) 0 24px; padding: 16px 18px; background: var(--tint); border-radius: 8px; overflow-wrap: anywhere; }
+.sf-done:focus { outline: none; }
+.card .sf-done p { margin: 0; }
+.card .sf-done .sf-done-head { margin-bottom: 4px; font-size: 1.15rem; font-weight: 700; }
 .kit-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 600px); gap: 32px; } /* text left, schedule picture right */
 .kit-text { display: flex; flex-direction: column; }
 .kit-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
@@ -408,13 +416,17 @@ footer .note { font-size: .82rem; }
         <form class="sf" id="sf" novalidate hidden data-clarity-mask="true">
           <label for="sf-email">Your email</label>
           <div class="sf-row">
-            <input type="email" id="sf-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <input type="email" id="sf-email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="sf-msg" required>
             <button class="btn" type="submit">Email me the next part</button>
           </div>
+          <p class="sf-msg" id="sf-msg" role="status" aria-live="polite"></p>
           <div class="sf-trap" aria-hidden="true"><label for="sf-website">Leave this empty</label><input type="text" id="sf-website" name="website" tabindex="-1" autocomplete="off"></div>
           <p class="sf-note">The emails come from info@japancomedy.com (Pirates of Tokyo Bay). Reply STOP to any of them to stop. <a href="/privacy">Privacy</a></p>
         </form>
-        <p class="sf-msg" id="sf-msg" role="status" aria-live="polite"></p>
+        <div class="sf-done" id="sf-done" tabindex="-1" hidden data-clarity-mask="true">
+          <p class="sf-done-head" id="sf-done-head"></p>
+          <p>The next part will come to <strong id="sf-done-email"></strong> from info@japancomedy.com.</p>
+        </div>
       </article>
 
       <article class="card kit-card" id="kit" aria-labelledby="kit-h">
@@ -545,39 +557,50 @@ footer .note { font-size: .82rem; }
     e.preventDefault();
     open.hidden = true;
     form.hidden = false;
-    input.focus();
+    input.focus({ preventScroll: true });
+    form.scrollIntoView({ block: window.innerWidth <= 600 ? "center" : "nearest" }); // field and button both in view
   });
   open.addEventListener("keydown", function (e) {
     if (e.key === " ") { e.preventDefault(); open.click(); }
   });
+  var done = document.getElementById("sf-done"), label = btn.textContent;
+  var problem = function (text) {
+    btn.disabled = false;
+    btn.textContent = label;
+    btn.style.minWidth = "";
+    msg.textContent = text;
+    input.focus({ preventScroll: true });
+    msg.scrollIntoView({ block: "nearest" });
+  };
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (btn.disabled) return;
     var email = input.value.trim(), at = email.indexOf("@");
     if (at < 1 || email.lastIndexOf(".") < at + 2 || email.indexOf(" ") >= 0) {
-      msg.textContent = "That email address doesn't look right. Please check it.";
-      input.focus();
-      return;
+      return problem("That email address doesn't look right. Please check it.");
     }
     var body = new URLSearchParams();
     body.append("email", email);
     body.append("page", location.hostname + location.pathname);
     body.append("website", trap.value);
+    msg.textContent = "";
+    btn.style.minWidth = btn.offsetWidth + "px"; // keeps its size while it says "Sending..."
     btn.disabled = true;
-    msg.textContent = "Sending...";
+    btn.textContent = "Sending...";
     fetch(ENDPOINT, { method: "POST", body: body }).then(function (r) { return r.json(); }).then(function (j) {
-      btn.disabled = false;
       if (!j.ok) {
-        msg.textContent = j.error === "email" ? "That email address doesn't look right. Please check it." : "Something went wrong. Please try again in a minute.";
-        return;
+        return problem(j.error === "email" ? "That email address doesn't look right. Please check it." : "That didn't go through. Please try again in a minute.");
       }
+      document.getElementById("sf-done-head").textContent = j.already ? "\u2713 You're already on the list" : "\u2713 You're signed up";
+      document.getElementById("sf-done-email").textContent = email;
       form.hidden = true;
-      form.reset();
-      msg.textContent = j.already ? "You're already on the list. See you next month." : "Thanks. You'll get an email when the next part is out.";
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ block: "nearest" });
       if (!j.already && window.gtag) window.gtag("event", "generate_lead", { cta: "series_signup" });
       if (!j.already && window.clarity) { window.clarity("set", "cta", "series_signup"); window.clarity("event", "lead_click"); }
     }).catch(function () {
-      btn.disabled = false;
-      msg.textContent = "Something went wrong. Please try again in a minute.";
+      if (done.hidden) problem("That didn't go through. Please try again in a minute.");
     });
   });
 })();
